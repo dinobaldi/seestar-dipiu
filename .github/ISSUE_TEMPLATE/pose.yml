@@ -1,0 +1,19 @@
+name: Le mie pose / My frames
+description: Condividi una ventina di pose del tuo telescopio / Share about twenty frames from your telescope
+title: "Pose / Frames: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Prepara lo zip con `condividi.bat` (Windows) o `bash avvia.sh condividi` (macOS, Linux): toglie il luogo e i numeri di serie. Non mandare i file originali. Questa pagina è pubblica.
+        Thank you! Make the zip with `condividi.bat` (Windows) or `bash avvia.sh condividi` (macOS, Linux): it removes your location and serial numbers. Do not send the original files. This page is public.
+  - type: input
+    attributes: {label: Telescopio / Telescope, placeholder: "Dwarf 3, Seestar S50 Pro, Vespera..."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: Link allo zip / Link to the zip, placeholder: "https://..."}
+    validations: {required: true}
+  - type: input
+    attributes: {label: "Città grande più vicina, facoltativa / Nearest large town, optional", description: "Serve per dare un nome ai satelliti; non scrivere l'indirizzo. / Needed to name the satellites; do not write your address."}
+  - type: textarea
+    attributes: {label: Note / Notes}

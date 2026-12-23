@@ -1,0 +1,8 @@
+name: Ho provato il programma / I tried the program
+description: Com'è andata, errori, domande / How it went, errors, questions
+body:
+  - type: input
+    attributes: {label: Telescopio e sistema / Telescope and system, placeholder: "Seestar S30, Windows 11"}
+  - type: textarea
+    attributes: {label: Che cosa è successo / What happened, description: "Non allegare file FITS originali: contengono la tua posizione. / Do not attach original FITS files: they contain your location."}
+    validations: {required: true}
