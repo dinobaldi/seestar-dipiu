@@ -11,7 +11,7 @@ In rete vanno solo coordinate del cielo, date e numeri di catalogo dei satelliti
 English: finds satellites and asteroids in single FITS sub-frames of smart telescopes (Seestar and others). Commands: elenco = list the nights, analizza = analyse,
 rapporto = rebuild the report,
 condividi = make a zip of frames without location or serial numbers, to send to the developer. Originals are only read. Create a file named STOP in the output folder to stop after the current night."""
-import argparse, collections, locale, shlex, webbrowser, concurrent.futures as cf, csv, datetime as dt, http.client, io, json, math, os, sys, time, urllib.parse, urllib.request, warnings, zipfile
+import argparse, collections, locale, multiprocessing, shlex, webbrowser, concurrent.futures as cf, csv, datetime as dt, http.client, io, json, math, os, sys, time, urllib.parse, urllib.request, warnings, zipfile
 import numpy as np, cv2
 QUI = os.path.dirname(os.path.abspath(__file__)); sys.path.append(os.path.join(QUI, "..", "nina"))      # pose.py: qui accanto o in ../nina
 from pose import allinea, posizioni, stelle as forma
@@ -407,7 +407,7 @@ def notte(nome, pose, a, luogo, cache):
     esiti, rit, mini = [], collections.defaultdict(dict), {}
     blocchi = [pose[i:i+BLOCCO] for i in range(0, len(pose), BLOCCO)]
     if len(blocchi) > 1 and len(blocchi[-1]) < 8: coda = blocchi.pop(); blocchi[-1] = blocchi[-1] + coda
-    with cf.ProcessPoolExecutor(a.processi) as ex:
+    with cf.ProcessPoolExecutor(a.processi, mp_context=multiprocessing.get_context("spawn")) as ex:      # non fork: su Linux si blocca con OpenCV
         for e, r, m in ex.map(gruppo, [(b, stelle, c, box, (SCALA, *pose[0]["ott"][2:])) for b in blocchi]):
             n = len(esiti); esiti += e; mini.update({n + i: v for i, v in m.items()})
             for k, v in r.items(): rit[k].update({n + i: q for i, q in v.items()})
