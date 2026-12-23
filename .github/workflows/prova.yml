@@ -8,6 +8,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.10", "3.13"]
+        exclude: [{os: macos-latest, python: "3.10"}]
+        include: [{os: macos-15-intel, python: "3.10"}]      # anche i Mac Intel
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
